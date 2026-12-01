@@ -1,0 +1,90 @@
+{
+  "zones": [
+    "员工",
+    "平台",
+    "访客",
+    "运维"
+  ],
+  "services": [
+    "工单",
+    "管理",
+    "打印",
+    "遥测"
+  ],
+  "before": [
+    {
+      "id": "OLD-APP",
+      "from": "员工",
+      "to": "平台",
+      "service": "工单",
+      "action": "allow"
+    }
+  ],
+  "after": [
+    {
+      "id": "NEW-DENY",
+      "from": "员工",
+      "to": "平台",
+      "service": "工单",
+      "action": "deny"
+    },
+    {
+      "id": "NEW-WIDE",
+      "from": "访客",
+      "to": "平台",
+      "service": "管理",
+      "action": "allow"
+    },
+    {
+      "id": "OLD-APP",
+      "from": "员工",
+      "to": "平台",
+      "service": "工单",
+      "action": "allow"
+    },
+    {
+      "id": "NEW-TELEMETRY",
+      "from": "运维",
+      "to": "平台",
+      "service": "遥测",
+      "action": "allow"
+    }
+  ],
+  "contracts": [
+    {
+      "id": "员工提交工单",
+      "from": "员工",
+      "to": "平台",
+      "service": "工单",
+      "expected": "allow"
+    },
+    {
+      "id": "访客与管理区隔离",
+      "from": "访客",
+      "to": "平台",
+      "service": "管理",
+      "expected": "deny"
+    },
+    {
+      "id": "运维接收遥测",
+      "from": "运维",
+      "to": "平台",
+      "service": "遥测",
+      "expected": "allow"
+    },
+    {
+      "id": "员工打印工单",
+      "from": "员工",
+      "to": "平台",
+      "service": "打印",
+      "expected": "allow"
+    },
+    {
+      "id": "访客与打印区隔离",
+      "from": "访客",
+      "to": "平台",
+      "service": "打印",
+      "expected": "deny"
+    }
+  ]
+}
